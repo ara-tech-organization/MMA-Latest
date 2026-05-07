@@ -230,44 +230,145 @@ export default function Achievements() {
           <div className="section-header">
             <div data-animate className="section-tag"><TrendingUp size={12} /> Our Journey</div>
             <h2 data-animate className="section-title delay-1">School <span className="gradient-text">Milestones</span></h2>
-            <div data-animate className="divider delay-2" />
+            <p data-animate className="section-subtitle delay-2">A legacy of growth, excellence, and achievement since our founding.</p>
+            <div data-animate className="divider delay-3" />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ maxWidth: 700, width: '100%', display: 'flex', flexDirection: 'column', gap: 0 }}>
-              {milestones.map(({ year, event, icon: Icon }, i) => (
-                <div key={year} data-animate style={{ display: 'flex', gap: 0, transitionDelay: `${i * 0.1}s` }}>
-                  {/* Left year */}
-                  <div style={{ width: 120, textAlign: 'right', paddingRight: 24, paddingTop: 12, flexShrink: 0 }}>
-                    <span style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--primary)' }}>{year}</span>
-                  </div>
-                  {/* Line + Dot */}
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 40, flexShrink: 0 }}>
-                    <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--primary-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(26,35,126,0.3)', flexShrink: 0 }}>
-                      <Icon size={18} color="white" />
+
+          {/* Timeline keyframe animations */}
+          <style>{`
+            @keyframes lineDraw {
+              from { transform: translateY(-50%) scaleX(0); transform-origin: left center; }
+              to   { transform: translateY(-50%) scaleX(1); transform-origin: left center; }
+            }
+            @keyframes dotPop {
+              0%   { transform: scale(0) rotate(-90deg); opacity: 0; }
+              65%  { transform: scale(1.22) rotate(8deg); opacity: 1; }
+              100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            }
+            @keyframes stubGrow {
+              from { transform: scaleY(0); }
+              to   { transform: scaleY(1); }
+            }
+            @keyframes slideUp {
+              from { opacity: 0; transform: translateY(18px); }
+              to   { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes slideDown {
+              from { opacity: 0; transform: translateY(-18px); }
+              to   { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes pulseGlow {
+              0%, 100% { opacity: 0.55; }
+              50%       { opacity: 1; }
+            }
+            .tl-line   { animation: lineDraw 1.2s cubic-bezier(0.4,0,0.2,1) 0.2s both; transform-origin: left center; }
+            .tl-stub   { transform-origin: top center; animation: stubGrow 0.4s ease both; }
+            .tl-stub-b { transform-origin: bottom center; animation: stubGrow 0.4s ease both; }
+            .tl-dot    { animation: dotPop 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+            .tl-above  { animation: slideUp 0.5s ease both; }
+            .tl-below  { animation: slideDown 0.5s ease both; }
+          `}</style>
+
+          {/* Horizontal timeline wrapper — scrollable on mobile */}
+          <div style={{ overflowX: 'auto', paddingBottom: 8 }}>
+            <div style={{ minWidth: 640, position: 'relative', padding: '56px 0' }}>
+
+              {/* Horizontal connecting line — animates drawing left→right */}
+              <div className="tl-line" style={{
+                position: 'absolute', top: '50%', left: 0, right: 0,
+                height: 3,
+                background: 'linear-gradient(90deg, #1a237e 0%, #1565c0 25%, #2e7d32 50%, #d97706 75%, #dc2626 100%)',
+                borderRadius: 2,
+                opacity: 0.35,
+              }} />
+
+              {/* Milestones row */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>
+                {milestones.map(({ year, event, icon: Icon }, i) => {
+                  const colors = ['#1a237e', '#1565c0', '#2e7d32', '#d97706', '#dc2626']
+                  const color = colors[i % colors.length]
+                  const isAbove = i % 2 === 0
+                  const delay = `${0.3 + i * 0.18}s`
+
+                  return (
+                    <div key={year} style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      position: 'relative',
+                      flex: 1,
+                    }}>
+                      {/* Content above line */}
+                      <div className={isAbove ? 'tl-above' : ''} style={{
+                        height: 72,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: isAbove ? 'flex-end' : 'flex-start',
+                        alignItems: 'center',
+                        paddingBottom: isAbove ? 16 : 0,
+                        paddingTop: isAbove ? 0 : 16,
+                        textAlign: 'center',
+                        maxWidth: 130,
+                        animationDelay: delay,
+                      }}>
+                        {isAbove && (
+                          <>
+                            <span style={{ fontSize: '1.5rem', fontWeight: 900, color: color, lineHeight: 1, marginBottom: 6 }}>{year}</span>
+                            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', lineHeight: 1.4 }}>{event}</span>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Vertical connector to dot */}
+                      <div className="tl-stub" style={{ width: 2, height: 12, background: `${color}50`, animationDelay: `${0.25 + i * 0.18}s` }} />
+
+                      {/* Icon dot */}
+                      <div
+                        className="tl-dot"
+                        style={{
+                          width: 54, height: 54, borderRadius: '50%',
+                          background: `linear-gradient(135deg, ${color} 0%, ${color}bb 100%)`,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          boxShadow: `0 0 0 6px ${color}18, 0 8px 24px ${color}45`,
+                          flexShrink: 0,
+                          zIndex: 1,
+                          transition: 'transform 0.3s, box-shadow 0.3s',
+                          cursor: 'default',
+                          animationDelay: delay,
+                        }}
+                        onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.18)'; e.currentTarget.style.boxShadow = `0 0 0 10px ${color}25, 0 14px 32px ${color}55` }}
+                        onMouseLeave={(e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = `0 0 0 6px ${color}18, 0 8px 24px ${color}45` }}
+                      >
+                        <Icon size={22} color="white" />
+                      </div>
+
+                      {/* Vertical connector below dot */}
+                      <div className="tl-stub-b" style={{ width: 2, height: 12, background: `${color}50`, animationDelay: `${0.25 + i * 0.18}s` }} />
+
+                      {/* Content below line */}
+                      <div className={!isAbove ? 'tl-below' : ''} style={{
+                        height: 72,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: !isAbove ? 'flex-start' : 'flex-end',
+                        alignItems: 'center',
+                        paddingTop: !isAbove ? 16 : 0,
+                        paddingBottom: !isAbove ? 0 : 16,
+                        textAlign: 'center',
+                        maxWidth: 130,
+                        animationDelay: delay,
+                      }}>
+                        {!isAbove && (
+                          <>
+                            <span style={{ fontSize: '1.5rem', fontWeight: 900, color: color, lineHeight: 1, marginBottom: 6 }}>{year}</span>
+                            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', lineHeight: 1.4 }}>{event}</span>
+                          </>
+                        )}
+                      </div>
                     </div>
-                    {i < milestones.length - 1 && (
-                      <div style={{ width: 2, flex: 1, minHeight: 40, background: 'var(--primary-200)', margin: '6px 0' }} />
-                    )}
-                  </div>
-                  {/* Right content */}
-                  <div style={{ paddingLeft: 24, paddingBottom: i < milestones.length - 1 ? 28 : 0, paddingTop: 8 }}>
-                    <div style={{
-                      background: 'white',
-                      borderRadius: 12,
-                      padding: '14px 20px',
-                      boxShadow: 'var(--shadow-sm)',
-                      border: '1px solid var(--border-light)',
-                      transition: 'all 0.2s',
-                      display: 'inline-block',
-                    }}
-                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--primary-300)'; e.currentTarget.style.transform = 'translateX(4px)' }}
-                      onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-light)'; e.currentTarget.style.transform = 'none' }}
-                    >
-                      <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>{event}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                  )
+                })}
+              </div>
             </div>
           </div>
         </div>
