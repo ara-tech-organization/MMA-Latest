@@ -1,0 +1,432 @@
+================================================================================
+  MMA HIGHER SECONDARY SCHOOL — WEBSITE MASTER PROMPT
+  Project: React + Vite School Website
+  Location: Pappanadu, Orathanadu Taluk, Thanjavur District, Tamil Nadu – 614626
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PROJECT OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This is the official website for MMA Higher Secondary School.
+Built with React 19 + Vite 8. Static site (no backend).
+Serves prospective parents, students, and the community.
+
+TECH STACK
+  - React 19 + Vite 8
+  - React Router DOM (BrowserRouter, client-side routing)
+  - Lucide React (ALL icons — no emojis ever)
+  - Google Fonts: Poppins (weights 300–900, loaded in index.html)
+  - Pure CSS only (no Tailwind, no CSS-in-JS library)
+  - Forms: UI-only, no submission backend (show success message for 4s then reset)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. FILE STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  src/
+    assets/
+      Logo .png          ← IMPORTANT: filename has a space — "Logo .png"
+                           Import always as: import logo from '../assets/Logo .png'
+    components/
+      Navbar.jsx         ← Fixed sticky navbar + mobile hamburger drawer
+      Footer.jsx         ← 4-column dark-gradient footer
+    pages/
+      Home.jsx           ← Hero, stats, highlights, Why Choose, CTA banner
+      About.jsx          ← Overview, Vision/Mission, Why Choose, messages
+      Academics.jsx      ← Timeline levels, streams, methodology
+      Facilities.jsx     ← 8 facility cards
+      Admissions.jsx     ← 4-step process, documents, enquiry form
+      Achievements.jsx   ← Stats, achievement cards, milestones timeline
+      Gallery.jsx        ← Category filter + gradient placeholder tiles
+      Contact.jsx        ← Info cards, map placeholder, contact form
+    App.jsx              ← Router + IntersectionObserver scroll animations
+    index.css            ← Complete design system (variables, utilities, animations)
+    App.css              ← Empty (cleared)
+    main.jsx             ← ReactDOM.createRoot entry point
+  index.html             ← Poppins font link, page title
+  CLAUDE.md              ← AI assistant master prompt (markdown version)
+  master_prompt.txt      ← This file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. COLOR THEME — SCHOOL LOGO COLORS (BLUE + GREEN + GOLD)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The theme is taken directly from the MMA School logo's three main colors:
+
+  NAVY BLUE   #1a237e  — primary (logo globe + shield)
+  LIGHT BLUE  #1565c0  — primary-light (gradient partner)
+  EMERALD     #2e7d32  — accent-green (logo tree leaves)
+  GOLD/AMBER  #e65100  — accent-gold (logo cupped hands + text)
+
+CSS VARIABLES (defined in src/index.css):
+  --primary:             #1a237e   (deep navy)
+  --primary-light:       #1565c0   (medium navy)
+  --primary-dark:        #0d1757   (darker navy)
+  --primary-gradient:    linear-gradient(135deg, #1a237e 0%, #1565c0 100%)
+  --primary-50:          #e8eaf6   (very light navy tint)
+  --primary-100:         #c5cae9   (light navy tint — icon box bg, tag bg)
+  --primary-200:         #9fa8da   (hover borders)
+  --primary-300:         #7986cb   (dividers)
+  --accent-green:        #2e7d32
+  --accent-green-light:  #4caf50
+  --accent-gold:         #e65100
+  --accent-gold-light:   #ff8f00
+  --text-primary:        #0a0d2e
+  --text-secondary:      #374151
+  --text-muted:          #6b7280
+  --bg:                  #ffffff   (always white)
+  --bg-secondary:        #f0f4ff   (alternating sections)
+  --border:              #c5cae9
+  --border-light:        #e8eaf6
+  --shadow-card:         0 4px 20px rgba(26,35,126,0.08)
+  --shadow-xl:           0 20px 50px rgba(26,35,126,0.15)
+
+CARD ACCENT COLOR PALETTE (use for multi-colored card sets):
+  Navy dark:    #1a237e    Navy light:   #1565c0 / #0d47a1
+  Green dark:   #2e7d32    Green light:  #059669 / #16a34a
+  Gold/amber:   #e65100    Amber light:  #d97706 / #b45309
+  Teal:         #0891b2    Cyan:         #0e7490
+  Blue:         #2563eb    Blue dark:    #1d4ed8
+  Red:          #dc2626    (use sparingly)
+
+!! NEVER USE PURPLE !!
+  Banned: #7c3aed  #a855f7  #6d28d9  #c084fc  #9333ea
+  Purple is NOT a school color. Replace with navy or green if tempted.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. LOGO DISPLAY — TRANSPARENT BACKGROUND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The logo PNG (Logo .png) has a black background. To display it with a transparent
+background on any color surface (white navbar or dark footer), use this SVG filter:
+
+  <!-- Add once per component, hidden -->
+  <svg style={{ position:'absolute', width:0, height:0, overflow:'hidden' }} aria-hidden="true">
+    <defs>
+      <filter id="logo-remove-black">
+        <feColorMatrix type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  6 6 6 0 -1" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Apply to the img tag -->
+  <img src={logo} style={{ width:64, height:64, objectFit:'contain',
+    filter:'url(#logo-remove-black)', display:'block' }} />
+
+HOW IT WORKS:
+  Alpha' = 6×R + 6×G + 6×B - 1
+  Black pixels  (R=0, G=0, B=0) → Alpha = -1 → clamped to 0 (transparent)
+  Colored pixels (any luminance > 0) → Alpha > 0 (fully or partially visible)
+  Navy #1a237e → Alpha ≈ 3.4 → clamped to 1 (fully opaque) ✓
+  Green #2e7d32 → Alpha ≈ 4.2 → clamped to 1 (fully opaque) ✓
+  Gold #e65100  → Alpha ≈ 6.3 → clamped to 1 (fully opaque) ✓
+  RGB channels pass through UNCHANGED — colors stay exactly as in the logo.
+
+LOGO SIZES:
+  Navbar: 64×64px (navbar height 80px)
+  Footer: 64×64px
+  Use objectFit: 'contain' (not 'cover') so the full circular crest is visible
+
+!! NEVER wrap logo in a dark/black/navy container div !!
+!! NEVER use mix-blend-mode: screen on the logo !!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. TYPOGRAPHY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Font family: Poppins (Google Fonts only — never system-ui or other fonts)
+  Font weights loaded: 300, 400, 500, 600, 700, 800, 900
+
+  Section titles:  2.5rem, weight 800
+  Card headings:   1rem–1.2rem, weight 700
+  Body text:       0.875rem–1rem, weight 400–500
+  Tags/labels:     0.7rem, weight 700, letter-spacing 2px, uppercase
+  Buttons:         0.825rem–0.9rem, weight 600, font-family Poppins
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. LAYOUT & SPACING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Container:      max-width 1200px, centered, padding 0 1.5rem
+  Section:        padding 90px 0 (mobile: 56px 0)
+  Card padding:   2rem (32px)
+  Grid gap:       24px–40px
+  Border radius:  cards 16px, buttons 12px, icon boxes 12px
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. HERO PARALLAX PATTERN (ALL PAGES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Inspired by mmakalvi.com CSS fixed-background parallax. Implemented via scroll
+listener + direct DOM manipulation (no state = no re-renders).
+
+TEMPLATE (copy for every page):
+
+  import { useRef, useEffect } from 'react'
+
+  const patternRef = useRef(null)
+  const heroTextRef = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      if (patternRef.current) patternRef.current.style.transform = `translateY(${y * 0.42}px)`
+      if (heroTextRef.current) heroTextRef.current.style.transform = `translateY(${y * 0.13}px)`
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  JSX:
+  <div className="page-hero" style={{ background: 'linear-gradient(135deg, #060d30 0%, #0d2060 45%, #1565c0 100%)' }}>
+    {/* Parallax dot grid */}
+    <div ref={patternRef} className="parallax-layer" style={{
+      position: 'absolute', inset: '-20%',
+      backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)',
+      backgroundSize: '36px 36px',
+    }} />
+    {/* Floating orbs — use float / float2 CSS keyframe animations */}
+    <div style={{ position:'absolute', width:380, height:380, borderRadius:'50%',
+      background:'radial-gradient(circle, rgba(21,101,192,0.18) 0%, transparent 70%)',
+      top:-80, right:-60, animation:'float 9s ease-in-out infinite' }} />
+    <div style={{ position:'absolute', width:280, height:280, borderRadius:'50%',
+      background:'radial-gradient(circle, rgba(46,125,50,0.10) 0%, transparent 70%)',
+      bottom:-60, left:-30, animation:'float2 12s ease-in-out infinite' }} />
+    {/* Content — drifts slightly on scroll */}
+    <div ref={heroTextRef} className="parallax-layer page-hero-content container">
+      <div className="page-hero-tag"><Icon size={12} /> Label</div>
+      <h1>Page Title</h1>
+      <p>Subtitle text.</p>
+      <div className="breadcrumb">
+        <Link to="/">Home</Link><span>/</span><span>Page</span>
+      </div>
+    </div>
+  </div>
+
+HERO BACKGROUNDS PER PAGE:
+  Home:         linear-gradient(135deg, #060d30 0%, #0a1a5c 32%, #0d47a1 66%, #1565c0 100%)
+  About:        linear-gradient(135deg, #060d30 0%, #0a1a5c 45%, #1565c0 100%)
+  Academics:    linear-gradient(135deg, #060d30 0%, #0d2357 45%, #0d47a1 100%)
+  Facilities:   linear-gradient(135deg, #060d30 0%, #0d2b6b 45%, #1565c0 100%)
+  Admissions:   linear-gradient(135deg, #060d30 0%, #0d2060 45%, #1565c0 100%)
+  Achievements: linear-gradient(135deg, #060d30 0%, #0b1d5e 45%, #1a237e 100%)
+  Gallery:      linear-gradient(135deg, #060d30 0%, #0d2357 45%, #0d47a1 100%)
+  Contact:      linear-gradient(135deg, #060d30 0%, #0a1f60 45%, #1565c0 100%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. SCROLL ANIMATION SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IntersectionObserver in App.jsx. Re-runs on every route change. Scrolls to top.
+
+Usage:
+  <div data-animate>          fade up (default)
+  <div data-animate="fade-left">    slide from left
+  <div data-animate="fade-right">   slide from right
+  <div data-animate="scale">        scale in
+
+Stagger delays:
+  className="delay-1"  → transitionDelay: 0.1s
+  className="delay-2"  → transitionDelay: 0.2s
+  ... up to delay-6 (0.6s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. CSS UTILITY CLASSES (defined in src/index.css)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Layout:
+  .container       max-width 1200px, centered, padding 0 1.5rem
+  .section         padding 90px 0
+  .section-alt     background: var(--bg-secondary) = #f0f4ff
+  .grid-2col       2-col grid, collapses to 1 col on mobile (≤768px)
+  .form-2col       2-col form grid, collapses on mobile
+
+Section Headers:
+  .section-header  centered, margin-bottom 64px
+  .section-tag     navy pill label (small text, uppercase, blue bg)
+  .section-title   2.5rem weight 800
+  .section-subtitle muted text, max-width 580px
+  .divider         navy gradient underline bar
+  .gradient-text   navy gradient text fill
+
+Buttons:
+  .btn             base button (Poppins, inline-flex, gap 8px)
+  .btn-primary     navy gradient (#1a237e → #1565c0), white text
+  .btn-secondary   white bg, navy border
+  .btn-outline     transparent, white border (use on dark bg)
+  .btn-lg          larger padding and font size
+
+Cards:
+  .card            white bg, shadow-card, border-light, border-radius 16px, hover lift
+  .icon-box        56×56px, navy gradient background, white icon, border-radius 12px
+  .icon-box-sm     44×44px
+  .icon-box-lg     72×72px
+  .icon-box-light  primary-100 bg (#c5cae9), primary color icon (no gradient)
+
+Page Hero:
+  .page-hero          dark gradient section, min-height 460px, position relative, overflow hidden
+  .parallax-layer     will-change: transform (GPU compositing for smooth parallax)
+  .page-hero-content  z-index 1, padding 100px 0 80px, white text
+  .page-hero-tag      white semi-transparent pill label
+  .breadcrumb         Home / Page trail, white text, / separator
+
+Forms:
+  .form-group      margin-bottom 18px
+  .form-label      0.8rem, weight 600, navy color
+  .form-input      full-width, border, border-radius 10px, Poppins, focus navy border
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. PAGES — CONTENT SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HOME (/)
+  Hero:        Full-viewport dark navy gradient, 3 floating orbs (blue/green/gold),
+               parallax dot grid, scroll indicator (ChevronDown icon)
+  Stats:       1200+ Students | 60+ Teachers | 25+ Years | 98% Results
+  Highlights:  6 cards — Academic Excellence, Smart Classrooms, Dedicated Faculty,
+               Sports & Activities, Safe Campus, Values & Ethics
+  Why Choose:  2-col — left checklist, right icon grid cards
+  CTA:         Navy gradient banner → Apply Now → /admissions
+
+ABOUT (/about)
+  Hero:        Parallax, green orb top-left, gold orb bottom-right
+  Overview:    2-col — left text paragraph, right 4 stats (1200+, 60+, 25+, 98%)
+  Vision:      Navy icon + text card
+  Mission:     Green icon + text card
+  Mission pts: 5-point checklist on navy-50 bg
+  Why Choose:  8 icon cards (Trophy, Users, BookOpen, Heart, Lightbulb, Globe, Shield, Target)
+  Messages:    Chairman's Message + Principal's Message with quote icon
+
+ACADEMICS (/academics)
+  Hero:        Parallax, navy/green orbs
+  Intro:       Centered "Designed for Lifelong Success"
+  Timeline:    5 levels (Sprout KG, Library Primary, PenLine Middle, School HS, GraduationCap HSC)
+               Alternating left/right, icon-filled circle dots on center line
+  Streams:     4 cards — Maths+CS (#1a237e), Bio (#059669), Commerce+CA (#d97706), Commerce+Acct (#dc2626)
+  Methodology: 6 icon+text rows — Activity-Based, Smart Classroom, Practical, Digital, Assessments, Board Prep
+  CTA:         → /admissions
+
+FACILITIES (/facilities)
+  Hero:        Parallax, blue orb top-right, green orb bottom-left
+  Main grid:   8 cards with colored top accent bar — Smart Classrooms, Science Labs, Computer Lab,
+               Library, Sports, Transportation, CCTV, Green Campus
+  Amenities:   4 chip pills — Internet, First Aid, Assembly Hall, AV Room
+  CTA:         "Book a Campus Visit" → /contact
+
+ADMISSIONS (/admissions)
+  Hero:        Parallax
+  4 Steps:     FileText → Calendar → ClipboardList → CheckCircle
+               Each card: step number watermark (01–04) + icon + title + desc
+  Documents:   6 items checklist (Birth Cert, TC, Photos, Academic Records, Community Cert, Aadhaar)
+  Contact:     Phone/email info block on navy-50 bg
+  Form:        Student Name, Parent Name, Phone, Class (select), Message
+
+ACHIEVEMENTS (/achievements)
+  Hero:        Parallax, gold orb top-right, green orb bottom-left
+  Stats:       98% Board | 75+ Trophies | 1200+ Students | 150+ Olympiad | 25+ Years
+  6 Cards:     Board Results (navy), Sports (gold), Cultural (green), Science (blue),
+               Olympiad (red), All-Round (navy) — each has stat number top-right
+  Milestones:  Timeline 2000→2024: Established, HS opened, Smart classrooms, State recognition, 1000+ students
+  CTA:         "Be Part of Our Success Story" → /admissions
+
+GALLERY (/gallery)
+  Hero:        Parallax, blue/purple orbs
+  Filter tabs: All | Annual Day | Sports Day | Science Expo | Cultural | Classroom | Independence Day | Pongal
+  12 tiles:    Gradient placeholders — replace with <img> when photos available
+               Colors use school palette (navy/green/gold/teal — no purple)
+               Hover: scale(1.03) + dark overlay with Images icon
+
+CONTACT (/contact)
+  Hero:        Parallax, blue orb top-right, green orb bottom-left
+  4 Info cards: Address (navy), Phone (green), Email (blue), Hours (gold)
+  Map:         Grid-overlay placeholder with floating MapPin icon + Google Maps link
+  Social:      Facebook (Share2), Instagram (Camera), YouTube (PlayCircle)
+  Form:        Same as Admissions form
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+11. SCHOOL INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  School Name:  MMA Higher Secondary School
+  Short Name:   MMA School
+  Tagline:      "Educating Minds, Inspiring Futures."
+  Motto:        "Striving for Excellence"
+  Address:      Pappanadu, Orathanadu Taluk, Thanjavur District, Tamil Nadu – 614626
+  Phone 1:      04372 – 290566
+  Phone 2:      04372 – 290577 (Higher Secondary)
+  Mobile/WA:    96009 61334
+  Email:        mmaschoolpappanadu@gmail.com
+  Levels:       LKG–UKG, Classes I–V, VI–VIII, IX–X, XI–XII
+  Streams:      Mathematics + Computer Science
+                Biology Science Group
+                Commerce with Computer Applications
+                Commerce & Accountancy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+12. NAVBAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Height:       80px (spacer div below navbar also 80px)
+  Position:     Fixed, z-index 1000
+  Background:   rgba(255,255,255,0.98) → rgba(255,255,255,0.95) on scroll
+  Scrolled:     1px border-bottom var(--border), box-shadow navy
+  Logo:         64×64px, objectFit contain, SVG filter (no container bg)
+  Nav links:    Home About Academics Facilities Admissions Achievements Gallery Contact
+  Active link:  background var(--primary-100), color var(--primary)
+  CTA button:   "Apply Now" → /admissions (btn-primary)
+  Mobile:       Hamburger at ≤1024px, right-side drawer 300px, slide-in animation
+  Drawer close: X button + overlay click
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+13. FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Background:   linear-gradient(160deg, #060d30 0%, #0a1640 50%, #030814 100%)
+  4 columns:    Brand + social | Quick Links | Contact Info | Admissions CTA
+  Logo:         64×64px, SVG filter (transparent bg — colors show on dark footer)
+  Accent color: #90caf9 (light blue for icon highlights, hover states)
+  Social icons: Share2 (Facebook), Camera (Instagram), PlayCircle (YouTube)
+  Bottom bar:   © year | "Made with Heart in Pappanadu, Tamil Nadu"
+  Admissions:   Navy-tinted box with "Apply Now" button (purple gradient kept intentionally here)
+  Quote:        "Educating Minds, Inspiring Futures."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+14. DESIGN RULES — MUST FOLLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. WHITE BACKGROUND always — page bg is #ffffff, never dark mode
+  2. POPPINS ONLY — never system-ui, Arial, or any other font
+  3. NO EMOJIS — use Lucide icons exclusively for all visual elements
+  4. THEME = NAVY + GREEN + GOLD — primary is #1a237e, accents are #2e7d32 and #e65100
+  5. NEVER USE PURPLE — #7c3aed and similar are banned (not school colors)
+  6. LOGO = TRANSPARENT — use SVG feColorMatrix filter; no dark wrapper div ever
+  7. LOGO SIZE = 64×64px minimum — use objectFit: contain to show full circular crest
+  8. PREMIUM FEEL — cards: hover lift translateY(-6px) + shadow upgrade + border color shift
+  9. ANIMATIONS — all transitions 0.3s cubic-bezier(0.4,0,0.2,1)
+  10. SECTION STRUCTURE — every section: tag pill → title → divider bar → content
+  11. PAGE HERO — every page must have parallax dot layer + floating orbs + heroTextRef drift
+  12. CTA — every page ends with a navy gradient CTA banner → /admissions
+  13. ICONS ONLY from lucide-react — brand icons (Facebook etc.) are NOT available;
+      use Share2 for Facebook, Camera for Instagram, PlayCircle for YouTube
+  14. FORMS are UI-only — success message shown 4s then form resets, no API call
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+15. DEVELOPMENT COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  npm run dev     → starts dev server at http://localhost:5173 (or 5174 if busy)
+  npm run build   → production build to /dist
+  npm run preview → preview production build locally
+
+  IMPORTANT: Logo .png is ~7MB. Optimise to WebP before production deployment.
+  Gallery tiles are gradient placeholders — replace background:gradient with
+  <img src={realPhoto} /> when actual photos are available.
+
+================================================================================
+END OF MASTER PROMPT — MMA HIGHER SECONDARY SCHOOL WEBSITE
+================================================================================
